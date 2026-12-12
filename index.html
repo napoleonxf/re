@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#0b1116"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="description" content="裂隙行动：原创 3D 战术撤离 PWA 游戏"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/icon-192.png"><link rel="stylesheet" href="./style.css"><title>裂隙行动 · RIFT EXTRACTION</title></head>
+<body>
+<div id="app">
+<section id="lobby">
+ <div class="lobby-top"><div class="mark"><span>◈</span><div>RIFT <b>EXTRACTION</b><small>裂隙行动 · OPERATION 03</small></div></div><div class="badge">◆ 原创 3D 撤离游戏</div></div>
+ <main class="lobby-body">
+ <div class="intro"><div class="eyebrow"><i></i> 行动指挥中心 / FIELD COMMAND</div><h1>裂隙<span>行动</span></h1><div class="sub">深入封锁区。搜寻高价值物资。<br>启动闸门，在三分钟撤离窗口内活着离开。</div><div class="rule-strip"><div><strong>10:00</strong><small>对局时限</small></div><div><strong>03:00</strong><small>撤离窗口</small></div><div><strong>RNG</strong><small>随机战区</small></div></div>
+ <div class="profile"><div class="avatar">◈</div><div class="profile-info"><div><b id="level">LV.1</b> <span>裂隙探员</span></div><div class="bar"><i id="xpbar"></i></div><small id="xptext">经验 0 / 250</small></div><div class="credits"><small>撤离资金</small><strong id="credits">0</strong></div></div>
+ <div class="foot-tip">iPad：横屏操作最佳 · Safari 添加到主屏幕可离线游玩</div></div>
+ <div class="panel"><div class="headrow"><div><div class="eyebrow">01 / 战区选择</div><h2>部署地图</h2></div><span id="mapBadge" class="mini-badge">1 / 6 解锁</span></div><div id="maps"></div>
+ <div class="loadout"><label for="loadout">02 / 选择初始装备 · 12 种枪械</label><select id="loadout"></select><small id="gunStats"></small><div class="form-row"><label>初始护甲<select id="armorLoadout"><option value="">不佩戴</option></select></label><label>额外弹药<select id="supplyLoadout"><option value="0">不携带</option></select></label></div><button id="marketOpen" class="market-open">⇄ 交易行 / 仓库 <span>MARKETPLACE →</span></button></div><div class="mode"><button id="soloBtn" class="modebtn selected">◉ 单机探索</button><button id="onlineBtn" class="modebtn">◎ 联机房间</button></div>
+ <div id="soloForm" class="solo-form"><label>虚拟玩家数量<select id="botCount"></select></label><small>0–7 名 AI 探员（与守卫独立），可搜索、交战、撤离。</small></div><div id="onlineForm" hidden><div class="server-status"><i></i> 自动连接公共房间服务 · 无需账号</div><div class="form-row"><label>房间代码<input id="room" maxlength="16" placeholder="留空自动匹配"></label><label>探员代号<input id="nick" maxlength="18" value="探员"></label></div><small>相同房间号可邀请电脑、iPad、iPhone 玩家。留空自动匹配（最多 12 人）。</small></div>
+ <button id="deploy" class="primary">开始部署 <span>▶</span></button><div id="lobbyMsg" role="status"></div>
+ </div></main>
+ <footer><span>V0.3 · 免登录 · 跨平台战区</span><button id="help">操作与规则</button></footer>
+</section>
+<section id="game" hidden>
+ <canvas id="scene"></canvas>
+ <div class="vignette" id="vignette"></div>
+ <div class="hud top-left"><div class="hud-label"><i></i> <span id="zoneName">灰港废站</span></div><div id="healthWrap"><strong id="hp">100</strong><span>生命值</span><div class="hpbar"><i id="hpfill"></i></div></div><div class="armorbar"><span>护甲 <b id="armorVal">0</b></span><div><i id="armorFill"></i></div></div><div class="hud-stats"><span>物资 <b id="value">0</b></span><span>击败 <b id="kills">0</b></span><span>在局 <b id="alive">1</b></span></div></div>
+ <div class="hud top-center"><div class="hud-label" id="clockLabel">行动剩余</div><div id="clock">10:00</div><div id="evacClock" hidden></div><div id="heading">N · 战区</div></div>
+ <div class="hud top-right"><div class="map-header"><span>战术地图</span><span id="netTag">OFFLINE</span></div><canvas id="minimap" width="186" height="186"></canvas><div class="legend"><span class="gold">◆ 闸门</span> <span class="green">■ 撤离</span></div></div>
+ <div id="mission" class="hud mission"><div class="hud-label">◆ 随机任务</div><b id="missionName"></b><div class="bar"><i id="missionFill"></i></div><small id="missionProgress"></small></div>
+ <div id="notifications"></div><div id="crosshair"><i></i><i></i><i></i><i></i><em></em></div><div id="hitmarker"></div>
+ <div id="actionHint"></div><div id="guide"></div>
+ <aside id="inspectCard" class="inspect" hidden><div class="eyebrow">ITEM INSPECTION / 战利品检视</div><b id="inspectEn"></b><small id="inspectCn"></small><p id="inspectDesc"></p><span id="inspectValue"></span></aside>
+ <div id="joystick"><i></i><b></b></div><div id="moveLabel">移动</div><div class="movement-actions"><button id="sprint">⇧ <small>奔跑</small></button><button id="crouch">▱ <small>蹲伏</small></button></div><div id="lookLabel">右侧屏幕滑动转向</div>
+ <div class="buttons"><button id="interact" class="action">搜索 / 拉闸</button><button id="shoot" class="shoot">◎<small>射击</small></button><div class="small-actions"><button id="reload">↻<small>装填</small></button><button id="heal">✚<small id="med">医疗 ×1</small></button><button id="swapWeapon">⇄<small>换枪</small></button><button id="inspectBtn">ⓘ<small>检视</small></button></div></div>
+ <div class="weapon-hud"><div id="gunname">P-9 手枪</div><div><b id="ammo">12</b><span> / <span id="reserve">60</span></span></div><small id="floorLabel">地面 · 体力 100%</small></div>
+ <button id="pause" class="pause">退出</button>
+</section>
+<div id="quizOverlay" class="overlay" hidden><div class="dialog quiz"><div class="eyebrow">SAFE TERMINAL / KNOWLEDGE LOCK</div><div class="quiz-category" id="quizCategory"></div><h2 id="quizQuestion"></h2><div id="quizAnswers"></div><p>Answer in English. Choose the correct option to unlock the safe.</p><p class="protect">◆ Protected while answering · 答题期间免受敌人攻击</p><button id="quizCancel" class="ghost">取消 · Cancel</button></div></div><div id="modal" class="overlay" hidden><div class="dialog"><div class="eyebrow" id="modalTag">行动报告</div><h2 id="modalTitle"></h2><div id="modalBody"></div><div class="dialog-buttons"><button id="modalCancel" class="ghost">关闭</button><button id="modalOk" class="primary">返回大厅</button></div></div></div>
+<div id="marketOverlay" class="overlay" hidden><div class="dialog market-dialog"><div class="eyebrow">FIELD EXCHANGE / 交易行</div><div class="headrow"><h2>装备与物资交易</h2><span id="marketCredits" class="mini-badge"></span></div><div class="market-tabs"><button data-tab="weapon" class="selected">枪械</button><button data-tab="armor">护甲</button><button data-tab="supply">补给</button><button data-tab="stash">战利品</button></div><div id="marketItems"></div><p id="marketMsg" role="status"></p><button id="marketClose" class="primary">返回部署</button></div></div></div><script src="./sim.js"></script><script src="./render.js"></script><script src="./game.js"></script></body></html>
